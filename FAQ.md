@@ -1,17 +1,13 @@
 # How can I control motors while reading sensor inputs? #
-Using v2.1.x+ (or the latest SVN), use the thread module to run multiple threads, one for each thing which you want to do simultaneously. This is complex, but a good example of one way of doing this can be found in the examples directory and is called cnc.py. If you must use an older version of NXT-Python, a patch to allow multiple threads can be found at [this thread](http://groups.google.com/group/nxt-python/browse_thread/thread/db9fa1da34c4d103) on the mailing list.
-
+Using v2.1.x+, use the thread module to run multiple threads, one for each thing which you want to do simultaneously. This is complex, but a good example of one way of doing this can be found in the [examples repository](https://github.com/Eelviny/nxt-python-examples) and is called [cnc.py](https://github.com/Eelviny/nxt-python-examples/blob/master/cnc.py).
 
 # How do I compile nxt-python scripts to rxe code and run them without a computer? #
-You can't. Try [pynxc](http://code.google.com/p/pynxc/).
+You've got the wrong project. This project is designed so that your computer executes the code, and sends direct commands to the NXT. You're looking for [pynxc](https://github.com/xlcteam/pynxc), which converts Python code to NXC code.
 
-
-# How can I make find\_one\_brick() on bluetooth faster? #
+# How can I make `find_one_brick()` on bluetooth faster? #
 You will need the MAC address of your brick. If you don't have this, connect to it and run
-```
-print b.get_device_info()[1]
-```
-Then, replace your get\_one\_brick() call with this:
+`print b.get_device_info()[1]`
+Then, replace your `get_one_brick()` call with this:
 ```
 import nxt.bluesock # Make sure you remember this!
 b = nxt.bluesock.BlueSock('00:16:53:0E:7E:DE').connect() #replace the string with the one you got earlier
