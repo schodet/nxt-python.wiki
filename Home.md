@@ -1,18 +1,14 @@
-nxt-python is a python driver/interface for the Lego Mindstorms NXT robot. The 1.x releases aim to improve on NXT_Python's interface and should be compatible with scripts which use it while the 2.x releases improve on the API in backwards-incompatible ways and will not work with NXT_Python scripts.
-# Getting started
+![Logo](https://github.com/Eelviny/nxt-python/blob/master/logo-text.png)
 
-To start controlling your lego nxt robot with python, just follow the setup instructions on the Installation page.
+nxt-python is a python driver/interface for the Lego Mindstorms NXT robot. It works by sending the direct commands detailed in LEGO's "Bluetooth Development Kit" to the NXT brick, and on occasion providing a greater level of abstraction. It is also able to interact with files on the NXT brick through USB connection. This is not designed to compile and execute code on the NXT itself - instead, it is able to leverage the processing power of your computer and the flexibility of Python to open up a greater range of possibilities for the now 6+ year old Lego set.
 
-# About nxt-python
+The code here is released under the Gnu GPL v3 or later and the documentation under the Creative Commons v3 or later. Example code snippets can be found in the [nxt-python-examples](https://github.com/Eelviny/nxt-python-examples) repository and can be modifed and taken from as much as you like.
 
-nxt-python works by sending the direct commands detailed in LEGO's "Bluetooth Development Kit" to the nxt brick, and on occasion providing a greater level of abstraction. You can't compile and download code to run on the brick as in NXC. In the sensor module, support has been added for many third-party sensors using protocol information from the sensors' manufacturers or by reverse engineering demo programs for other languages.
+## A brief history
+NXT_Python (which nxt-python is based on) was written by Douglas P Lau back in May 2007. Douglas laid down the framework on which Marcus was able to build on.
 
-NXT_Python (which nxt-python is based on) was written by Douglas P Lau back in May 2007. As it is nearly certain that no more updates will be made there, I have copied it here (under the GPL) with a slightly different name where it may enjoy active development and better documentation.
+As it was certain that NXT_Python was abandoned, Marcus Wanner copied the project (it's all open source!) and updated it under slightly different name, bringing with it a slew of features including a new API and supporting many third-party sensors. Also, support for the `thread` module has been added, to allow for multiple tasks at once in applications.
 
-Note: The original NXT_Python 0.7 zipfile and tarfile are available on the releases page.
+Combined with the closure of Google Code and Marcus' lack of time to work on the project, the project has landed in the hands of Eelviny who has moved the project to this Github repository, where he will maintain the project for the foreseeable future. With the Mindstorms NXT no longer receiving updates as the new Mindstorms EV3 has been released, there are likely to be no major new features released, but rather keeping the project up to date with developments in the external libraries it uses.
 
-The code here is released under the Gnu GPL v3 or later and the documentation under the Creative Commons v3 or later. Example code snippets can probably be stolen unscrupulously.
-
-Doing something cool with the library? We'd love to hear about it! Send an email to me or the mailing list and tell the story.
-
-As always, there is room for more features which don't involve changing existing API methods. You can use the bug checker to make suggestions. 
+Of course, as with all open source projects, the work is not all down to the one maintainer - They're simply their to coordinate the development. More names and notes can be found in the Readme.
