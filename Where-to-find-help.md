@@ -29,13 +29,13 @@ Looks like your llama feeding dreams are down the drain. Humour aside, there are
 ## Is there an error in your code?
 1. Check the issue tracker, using [this filter](https://github.com/Eelviny/nxt-python/issues?q=label%3Aquestion). This will highlight questions from other people, and maybe someone has had the same issue as you. You should **always** check to see if the question already exists before creating a new issue.
 2. If you can't find anything there, you may wish to try searching through the [old mailing list](https://groups.google.com/forum/#!forum/nxt-python). While a lot of information may be outdated, it can still help.
-3. If, after all that searching, you can't find anything, you can create a [new issue](https://github.com/Eelviny/nxt-python/issues/new) in the issue tracker. Please read the issue tracker rules before posting.
+3. If, after all that searching, you can't find anything, you can create a [new issue](https://github.com/Eelviny/nxt-python/issues/new) in the issue tracker. Please read the [issue rules](https://github.com/Eelviny/nxt-python/wiki/Issue-Rules) before posting.
 
 ## Is there an error in our code?
 If you're absolutely sure the problem is not on your end, then it must be on ours. Bugs are present everywhere in the latest repository branches, and there may be bugs present in newly released versions.
 
 1. Check that the bug has not already been reported, by searching the issue tracker with [this filter](https://github.com/Eelviny/nxt-python/issues?q=label%3Abug+is%3Aissue+is%3Aopen).
-2. If you can't find it, feel free to create a [new issue](https://github.com/Eelviny/nxt-python/issues/new). Please read the issue tracker rules before posting.
+2. If you can't find it, feel free to create a [new issue](https://github.com/Eelviny/nxt-python/issues/new). Please read the [issue rules](https://github.com/Eelviny/nxt-python/wiki/Issue-Rules) before posting.
 
 ## Anything else
 If you've got the next bright idea for an addition to the module, create an issue about it. Just keep in mind that it may take a while to be created, if it's taken on at all. The best way to get your ideas included is to code it yourself and submit a [pull request](https://github.com/Eelviny/nxt-python/pulls). This is open source; all contributions are welcome!
