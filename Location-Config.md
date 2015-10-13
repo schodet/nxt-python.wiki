@@ -1,13 +1,13 @@
-While passing many arguments to find\_one\_brick() detailing your NXT's location and properties works, it's not an optimal solution. As of v2.2.0, NXT-Python has an alternative way of configuring brick location information, that is, a configuration file. This method has the advantage that once it's set up, you can connect to your brick no matter what its location by simply using find\_one\_brick() with no arguments (except perhaps debug or silent). To get started, run these in a python prompt:
+While passing many arguments to `find_one_brick()` detailing your NXT's location and properties works, it's not an optimal solution. As of [v2.2.0](https://github.com/Eelviny/nxt-python/releases/tag/v2.2.0), NXT-Python has an alternative way of configuring brick location information, that is, a configuration file. This method has the advantage that once it's set up, you can connect to your brick no matter what its location by simply using `find_one_brick()` with no arguments (except perhaps debug or silent). To get started, run these in a python prompt:
 
-```
+``` python
 import nxt.locator
 nxt.locator.make_config()
 ```
 
 This will create an example configuration in the correct location which you will need to edit to make it work with your brick. Here it is:
 
-```
+``` yaml
 [Brick]
 name = MyNXT
 host = 54:32:59:92:F9:39
@@ -15,9 +15,9 @@ strict = 0
 method = usb=True, bluetooth=False, fantomusb=True
 ```
 
-This file would be translated into something like this by find\_one\_brick():
+This file would be translated into something like this by `find_one_brick()`:
 
-```
+``` python
 nxt.locator.find_one_brick(name='MyNXT', host='54:32:59:92:F9:39', strict=False, method=Method(usb=True, bluetooth=False, fantomusb=True))
 ```
 
