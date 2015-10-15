@@ -11,4 +11,4 @@ As it was certain that NXT_Python was abandoned, Marcus Wanner copied the projec
 
 Combined with the closure of Google Code and Marcus' lack of time to work on the project, the project has landed in the hands of Eelviny who has moved the project to this Github repository, where he will maintain the project for the foreseeable future. With the Mindstorms NXT no longer receiving updates as the new Mindstorms EV3 has been released, there are likely to be no major new features released, but rather keeping the project up to date with developments in the external libraries it uses.
 
-Of course, as with all open source projects, the work is not all down to the one maintainer - They're simply their to coordinate the development. More names and notes can be found in the Readme.
+Of course, as with all open source projects, the work is not all down to the one maintainer - They're simply there to coordinate the development. More names and notes can be found in the Readme.
