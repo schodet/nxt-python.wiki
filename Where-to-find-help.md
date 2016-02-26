@@ -10,7 +10,8 @@ def feed_llama():
    m.turn(100, -90)
 
 b = nxt.locator.find_one_brick()
-llamas = ["polka dot", "hairy", "noisy", "stripy"] # You have a very strange taste in llama names...
+llamas = ["polka dot", "hairy", "noisy", "stripy"]
+# You have a very strange taste in llama names...
 
 for llama in llamas:
    feed_llama()
