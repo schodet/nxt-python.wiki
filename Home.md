@@ -2,7 +2,7 @@
 
 nxt-python is a python driver/interface for the Lego Mindstorms NXT robot. It works by sending the direct commands detailed in LEGO's "Bluetooth Development Kit" to the NXT brick, and on occasion providing a greater level of abstraction. It is also able to interact with files on the NXT brick through USB connection. This is not designed to compile and execute code on the NXT itself - instead, it is able to leverage the processing power of your computer and the flexibility of Python to open up a greater range of possibilities for the now 6+ year old Lego set.
 
-The code here is released under the Gnu GPL v3 or later and the documentation under the Creative Commons v3 or later. Example code snippets can be found in the [nxt-python-examples](https://github.com/Eelviny/nxt-python-examples) repository and can be modifed and taken from as much as you like.
+The code here is released under the Gnu GPL v3 or later and the documentation under the Creative Commons v3 or later. Example code snippets can be found in the [nxt-python-examples](https://github.com/Eelviny/nxt-python-examples) repository under Public Domain, so you may do what you like with them.
 
 ## A brief history
 NXT_Python (which nxt-python is based on) was written by Douglas P Lau back in May 2007. Douglas laid down the framework on which Marcus was able to build on.
