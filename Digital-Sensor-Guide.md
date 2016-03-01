@@ -9,21 +9,21 @@ If you want to initialize something yourself, then create an `__init__` method a
 
 To read or write i²c values in a convenient manner, you can use the `I2C_ADDRESS` dictionary. It tells `BaseDigitalSensor` how to find values on the i²c bus. The format is: `{name: (address, type)}`. Name is a string you want to use, address is location of the first byte on i²c bus, and type is a string telling how to read the data, as interpreted using `struct.unpack()` or `struct.pack()`. See [the `struct` docs](http://docs.python.org/library/struct.html#format-strings) for more info.
 The dictionary MUST BE COPIED BEFORE USING! It's a static variable of `BaseDigitalSensor`, which means if you modify it somewhere, it gets changed everywhere. If you copy it with:
-```
-    I2C_ADDRESS = BaseDigitalSensor.I2C_ADDRESS.copy()
+```python
+I2C_ADDRESS = BaseDigitalSensor.I2C_ADDRESS.copy()
 ```
 
 then you "cover" the old one with the copy (in this class's namespace).
 
 For this example, we need an entry for the temperature value:
-```
-    I2C_ADDRESS.update({'temperature': (0x42, '<h')})
+```python
+I2C_ADDRESS.update({'temperature': (0x42, '<h')})
 ```
 The only non-self-explanatory bit here is the `'<h'`, which if you look at the struct page you'll see to mean "a signed two-byte integer in little-endian format". If you need more than one address, simply add more keys and values. Note that an address can have more than one name and way of reading it (helpful for sensors with multiple modes).
 
 If the sensor uses a different device address than the standard 0x02, you will need to include that. Here is how to do it:
-```
-    I2C_DEV = 0x31
+```python
+I2C_DEV = 0x31
 ```
 If you don't know the device address of your sensor, it's probably 0x02 and will work fine by default. If you are interfacing to an i²c-compatible chip which is not designed to work with the NXT, the device address is multiplied by two for this application. That is, 0x01 would be 0x02, 0x02 would be 0x04, and so on.
 
@@ -32,66 +32,66 @@ There should be at least two methods for getting the value. One is called `get_s
 The rest of the methods should be called `get_X`, where `X` is the actual name of what you want to read. This comes in handy when the sensor can read multiple different things, and it makes the programmer more aware of what he/she is really doing. The `get_sample()` method should point to one of these. In our case, it's `get_temperature()`.
 
 Now that you've set up the name to address dictionary, you can forget about i²c and read the value with `self.read_value()`. It takes the name you entered previously and returns what `struct.unpack()` returned. NOTE: `struct.unpack()` always returns a tuple, even if you read only one value:
-```
-   def get_temperature(self):
-        """Returns temperature in Celsius."""
-        # return self.read_value('temperature') # WRONG! returns (23,)
-        return self.read_value('temperature')[0] # correct, returns 23
+```python
+def get_temperature(self):
+  """Returns temperature in Celsius."""
+  # return self.read_value('temperature') # WRONG! returns (23,)
+  return self.read_value('temperature')[0] # correct, returns 23
 ```
 
 Congratulations! You have a working sensor. It should be something like:
-```
+```python
 class TemperatureSensor(BaseDigitalSensor):
-    I2C_ADDRESS = BaseDigitalSensor.I2C_ADDRESS.copy()
-    I2C_ADDRESS.update({'temperature': (0x66, '>h')})
-    def __init__(self, brick, port, check_compatible=False):
-        if check_compatible:
-            print "sorry, it's not supported yet"
-        super(TemperatureSensor, self).__init__(beick, port, False)
+  I2C_ADDRESS = BaseDigitalSensor.I2C_ADDRESS.copy()
+  I2C_ADDRESS.update({'temperature': (0x66, '>h')})
+  def __init__(self, brick, port, check_compatible=False):
+    if check_compatible:
+      print "sorry, it's not supported yet"
+      super(TemperatureSensor, self).__init__(beick, port, False)
 
-    def get_temperature(self):
-        """Returns temperature in Celsius."""
-        # return self.read_value('temperature') # WRONG! returns (23,)
-        return self.read_value('temperature')[0] # correct, returns 23
+  def get_temperature(self):
+    """Returns temperature in Celsius."""
+    # return self.read_value('temperature') # WRONG! returns (23,)
+    return self.read_value('temperature')[0] # correct, returns 23
     
-    get_sample = self.get_temperature
+get_sample = self.get_temperature
 ```
 
 # Modes and writing #
 Suppose the sensor can present the temperature in two modes, and uses another i²c address to do it. It's a single byte at address `0x41`, which can take the values of `0x1` for Celsius, `0x2` for Fahrenheit and `0x3` for Kelvin (in which case, the value would be unsigned because kelvin values are never below zero). After writing to the field, the value of temperature address changes. You can also read the mode at any moment.
 
 The first necessary thing is adding more entries in `I2C_ADDRESS`:
-```
-    I2C_ADDRESS.update({'temperature': (0x42, '<h')})
+```python
+I2C_ADDRESS.update({'temperature': (0x42, '<h')})
 ```
 becomes
-```
-    I2C_ADDRESS.update({'temperature': (0x42, '<h')},
-                       {'tempkelvin': (0x42, '<H')},
-                       {'mode': (0x41, 'B')})
+```python
+I2C_ADDRESS.update({'temperature': (0x42, '<h')},
+                   {'tempkelvin': (0x42, '<H')},
+                   {'mode': (0x41, 'B')})
 ```
 As you can see, there is an added 'mode' key and an extra name for reading the temperature when in kelvin mode (which would merit an additional get\_temp\_kelvin() method).
 
 Next, adding a method to read the mode:
-```
-    def get_mode(self):
-        """Returns the mode."""
-        return self.read_value('mode')[0]
+```python
+def get_mode(self):
+  """Returns the mode."""
+  return self.read_value('mode')[0]
 ```
 
 Finally, setting the mode by writing to `0x41`. It's achieved in a similar way as reading. Function called `write_value()` takes the name of the field and the values tuple. Warning: it's a tuple again, even with one single argument. The code:
-```
-    def command(self, mode):
-#        self.write_value('mode', mode) # Nay.
-        self.write_value('mode', (mode, )) # Yea. One-element tuple.
+```python
+def command(self, mode):
+  # self.write_value('mode', mode) # Nay.
+  self.write_value('mode', (mode, )) # Yea. One-element tuple.
 ```
 
 Don't hesitate to add enumerations:
-```
-    class Commands:
-        CELSIUS = 0x1
-        FAHRENHEIT = 0x2
-        KELVIN = 0x3
+```python
+class Commands:
+  CELSIUS = 0x1
+  FAHRENHEIT = 0x2
+  KELVIN = 0x3
 ```
 
 The user can do:
@@ -121,7 +121,7 @@ Type: `Compass `
 The hex numbers below each field string are provided in case of binary chars in the strings, seen as the "�" in the first string. Looking at the hex, we can see that the corresponding number is `0xfd`, extended ASCII for ². In a database entry, this would be represented as `'\xfd'`.
 
 After you have the data, add the following line immediately after the class declaration:
-```
+```python
 TemperatureSensor.add_compatible_sensor(None, 'HiTechnc', 'Compass ')
 ```
 
