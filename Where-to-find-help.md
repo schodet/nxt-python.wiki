@@ -2,12 +2,12 @@ Being the enterprising, creative individual that you are, you've decided to writ
 ``` python
 import nxt
 from nxt.motor import *
-# This program has an error in it. 50 points if you spot it!
+# This program has an error in it.
 
 def feed_llama():
    m = Motor(b, PORT_A)
    m.turn(100, 90)
-   m.turn(100, -90)
+   m.turn(100, -90) # This is the error - the angle must be positive, and the motor power should be negative instead
 
 b = nxt.locator.find_one_brick()
 llamas = ["polka dot", "hairy", "noisy", "stripy"]
