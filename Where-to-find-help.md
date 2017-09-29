@@ -41,4 +41,4 @@ If you're absolutely sure the problem is not on your end, then it must be on our
 ## Anything else
 If you've got the next bright idea for an addition to the module, create an issue about it. Just keep in mind that it may take a while to be created, if it's taken on at all. The best way to get your ideas included is to code it yourself and submit a [pull request](https://github.com/Eelviny/nxt-python/pulls). This is open source; all contributions are welcome!
 
-If you've got an issue that you want to keep private or is not directly connected to the project, please message [Eelviny](https://github.com/Eelviny), the repository maintainer.
+If you've got an issue that you want to keep private or is not directly connected to the project, please message [Eelviny](https://github.com/Eelviny), the repository maintainer. Please keep everything else in the issue tracker!
