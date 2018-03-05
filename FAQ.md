@@ -13,6 +13,7 @@ import nxt.bluesock # Make sure you remember this!
 b = nxt.bluesock.BlueSock('00:16:53:0E:7E:DE').connect() #replace the string with the one you got earlier
 ```
 You can also find the MAC address of your brick by using the on-screen menu. From the main screen, go to _Settings_, _NXT Version_. The number beside _ID_ is the MAC (just add the colons). It should look similar to this:
+
 ![http://www.mindstorms.rwth-aachen.de/trac/export/head/branches/atorf/nxt_menu_mac.png](http://www.mindstorms.rwth-aachen.de/trac/export/head/branches/atorf/nxt_menu_mac.png)
 
-Experiments have shown this to reduce the bluetooth brick connection time from about 20 to less than 5 seconds. This is because the bluetooth device search is skipped. This method should work with lightblue as well as pybluez but as only been tested on the latter. Your results may vary.
+Experiments have shown this to reduce the bluetooth brick connection time from about 20 to less than 5 seconds. This is because the bluetooth device search is skipped. This method should work with lightblue as well as pybluez but has only been tested on the latter. Your results may vary.
