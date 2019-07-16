@@ -5,7 +5,7 @@ import nxt.locator
 nxt.locator.make_config()
 ```
 
-This will create an example configuration in the correct location which you will need to edit to make it work with your brick. Here it is:
+This will create an example configuration in the correct location (`~/.nxt-python`) which you will need to edit to make it work with your brick. Here it is:
 
 ``` python
 [Brick]
