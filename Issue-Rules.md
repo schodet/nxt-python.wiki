@@ -22,7 +22,7 @@ Nothing is more annoying to navigate than a large, unformatted block of text. He
 
 ## Etiquette
 * *Always* check to see if there is an already open issue about your problem. If there is, go and post there, there's no such thing as too much information here! Duplicates issues only slow things down, and will not help you at all.
-* For the love of god, **never** put more than one problem in an issue. Doing so will cause a lot of confusion and grief for those trying to fix an individual probem.
+* For the love of god, **never** put more than one problem in an issue. Doing so will cause a lot of confusion and grief for those trying to fix an individual problem.
 * Don't go asking for an ETA on the fix. The answer is and will always be "When I've got the time". The fastest way to fix an issue is to fix it yourself, and submit a pull request.
 
 Happy issue-ing!

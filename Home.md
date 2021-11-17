@@ -1,4 +1,4 @@
-![Logo](https://cdn.rawgit.com/Eelviny/nxt-python/master/logo.svg)
+![Logo](https://cdn.rawgit.com/schodet/nxt-python/master/logo.svg)
 
 nxt-python is a python driver/interface for the Lego Mindstorms NXT robot. It works by sending the direct commands detailed in LEGO's "Bluetooth Development Kit" to the NXT brick, and on occasion providing a greater level of abstraction. It is also able to interact with files on the NXT brick through USB connection. This is not designed to compile and execute code on the NXT itself - instead, it is able to leverage the processing power of your computer and the flexibility of Python to open up a greater range of possibilities for the now 6+ year old Lego set.
 

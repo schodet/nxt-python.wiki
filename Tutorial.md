@@ -1,8 +1,8 @@
 If you don't have any experience with python, please follow one of the many tutorials available on the internet. To follow this guide, you will need to have a basic understanding of the syntax of python, know how to run a python file, and a have working python installation.
 
-If you have not yet [installed](https://github.com/Eelviny/nxt-python/wiki/Installation) nxt-python, please do so before trying to use it. Once it's installed, make sure your NXT is turned on and that you can connect to the brick with either bluetooth or USB. If you've got NXT-G set up, you should arrange things the way you do when using it.
+If you have not yet [installed](https://github.com/schodet/nxt-python/wiki/Installation) nxt-python, please do so before trying to use it. Once it's installed, make sure your NXT is turned on and that you can connect to the brick with either bluetooth or USB. If you've got NXT-G set up, you should arrange things the way you do when using it.
 
-First, look at the .py files in the examples directory of the package or svn trunk you downloaded. Try running one or more of them (In Windows, open with IDLE and then press F5). If you don't get any errors and the brick does something, your installation is working. If you do run into problems which you can't fix on your own, try creating an [issue](https://github.com/Eelviny/nxt-python/issues).
+First, look at the .py files in the examples directory of the package or svn trunk you downloaded. Try running one or more of them (In Windows, open with IDLE and then press F5). If you don't get any errors and the brick does something, your installation is working. If you do run into problems which you can't fix on your own, try creating an [issue](https://github.com/schodet/nxt-python/issues).
 
 The first thing you should after running the example is change the line with `b = nxt.locator.find_one_brick()` (or something similar) to pass name = 'brickname' to the function, e.g. `b = nxt.locator.find_one_brick(name = 'MyRobot')`. This will stop nxt-python from accidentally connecting to stuff like mice, phones, and random laptops.
 
